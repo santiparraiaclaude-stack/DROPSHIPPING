@@ -1,0 +1,440 @@
+<title>Lanzamiento Cámara Navidad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: tira de papel térmico — resumen arriba, cronograma por días, checklist por fase con "cómo hacerlo" desplegable */
+:root{
+  --bg:#f5f6f4; --paper:#ffffff; --ink:#18201f; --muted:#5d6966; --line:#dfe4e2;
+  --accent:#0b8f8a; --accent-soft:#e2f3f2; --deadline:#c8372d; --deadline-soft:#fbe9e7;
+  --ok:#2e7d4f; --ok-soft:#e5f2ea; --warn:#a86a00; --warn-soft:#fbf0dc;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111615; --paper:#1a2120; --ink:#e7eeec; --muted:#9aa8a5; --line:#2c3634;
+  --accent:#3cc4be; --accent-soft:#16302f; --deadline:#ff7a6e; --deadline-soft:#3a1e1b;
+  --ok:#6fcf97; --ok-soft:#173023; --warn:#f0b54a; --warn-soft:#352a14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111615; --paper:#1a2120; --ink:#e7eeec; --muted:#9aa8a5; --line:#2c3634;
+  --accent:#3cc4be; --accent-soft:#16302f; --deadline:#ff7a6e; --deadline-soft:#3a1e1b;
+  --ok:#6fcf97; --ok-soft:#173023; --warn:#f0b54a; --warn-soft:#352a14; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.1}
+h2{font-size:1.25rem}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+header.top p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.sync{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--ok)} .dot.local{background:var(--warn)}
+/* recibo */
+.receipt{background:var(--paper);border:1px solid var(--line);padding:18px;position:relative}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;background:radial-gradient(circle at 7px 0,transparent 5px,var(--paper) 5.5px) repeat-x;background-size:14px 7px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.kpi{display:grid;gap:2px;min-width:0}
+.kpi .v{font-family:var(--f-mono);font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:.8rem;color:var(--muted)}
+.kpi.red .v{color:var(--deadline)} .kpi.teal .v{color:var(--accent)}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+.econ{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.ticket{font-family:var(--f-mono);font-size:.85rem;display:grid;gap:4px}
+.ticket .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:3px}
+.ticket .row.tot{border:0;font-weight:600;color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--f-mono);font-weight:400;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+/* cronograma */
+.timeline{display:grid;gap:8px}
+.tl-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
+.day{flex:0 0 172px;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);padding:10px;display:grid;gap:6px;align-content:start;min-height:150px}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.day.past{opacity:.62}
+.day.milestone{background:var(--deadline-soft);border-color:var(--deadline)}
+.day h3{font-size:.95rem;display:flex;justify-content:space-between;gap:6px}
+.day h3 .mono{font-size:.72rem;color:var(--muted);font-weight:400}
+.day .ms{font-family:var(--f-mono);font-size:.7rem;color:var(--deadline);text-transform:uppercase;letter-spacing:.05em}
+.day .tag{font-family:var(--f-mono);font-size:.7rem;color:var(--accent)}
+.mini{display:flex;gap:6px;align-items:flex-start;font-size:.8rem;line-height:1.3;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font-family:inherit}
+.mini .box{flex:0 0 14px;height:14px;border:1.5px solid var(--muted);border-radius:3px;margin-top:1px;display:grid;place-items:center;font-size:10px}
+.mini.done{color:var(--muted);text-decoration:line-through}
+.mini.done .box{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.nav{display:flex;gap:6px}
+button.btn{font:500 .8rem var(--f-body);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 10px;border-radius:6px;cursor:pointer}
+button.btn:hover{border-color:var(--accent)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* checklist */
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 .78rem var(--f-body);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:5px 10px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.phase{display:grid;gap:8px}
+.phase-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.phase-h .mono{font-size:.78rem;color:var(--muted)}
+.task{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--line)}
+.task.done{border-left-color:var(--ok)}
+.task.late{border-left-color:var(--deadline)}
+.task.soon{border-left-color:var(--warn)}
+.task summary{list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;cursor:pointer}
+.task summary::-webkit-details-marker{display:none}
+.task input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok);cursor:pointer;margin:0}
+.task .t{font-weight:600;min-width:0}
+.task.done .t{color:var(--muted);text-decoration:line-through}
+.task .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.pill{font-family:var(--f-mono);font-size:.68rem;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.pill.who{background:var(--line);color:var(--ink)}
+.pill.late{background:var(--deadline-soft);color:var(--deadline)}
+.pill.soon{background:var(--warn-soft);color:var(--warn)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.chev{color:var(--muted);transition:transform .2s;font-size:.8rem}
+details[open] .chev{transform:rotate(90deg)}
+.how{padding:0 14px 14px 44px;display:grid;gap:8px;min-width:0}
+.how ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.how .tip{font-size:.85rem;background:var(--accent-soft);padding:8px 10px;border-radius:4px}
+.how code{font-family:var(--f-mono);font-size:.82rem;background:var(--bg);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.how a{color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;align-items:start}
+.rules li{margin-bottom:4px}
+.note{font-size:.8rem;color:var(--muted)}
+@media (max-width:520px){.how{padding-left:14px}.day{flex-basis:150px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">DROPI 2328903 · Colombia · contra entrega</div>
+      <h1>Lanzamiento Cámara Impresora para Niños</h1>
+      <p>Todo lo que hay que tener listo para vender en Navidad: checklist con el paso a paso, cronograma día por día y los números del producto.</p>
+    </div>
+    <div class="sync" id="sync"><span class="dot" id="syncDot"></span><span id="syncTxt">Conectando…</span></div>
+  </header>
+
+  <section class="receipt" aria-label="Resumen">
+    <div class="kpis">
+      <div class="kpi teal"><span class="l">Avance del lanzamiento</span><span class="v" id="kProg">0%</span><div class="bar"><i id="kBar"></i></div><span class="l" id="kProgTxt"></span></div>
+      <div class="kpi"><span class="l">Lanzamiento de anuncios</span><span class="v" id="kLaunch">—</span><span class="l">Lunes 7 de diciembre</span></div>
+      <div class="kpi red"><span class="l">Corte de despachos Navidad</span><span class="v" id="kCut">—</span><span class="l">Viernes 18 de diciembre</span></div>
+      <div class="kpi"><span class="l">Tareas atrasadas</span><span class="v" id="kLate">0</span><span class="l" id="kNext">Próxima: —</span></div>
+    </div>
+  </section>
+
+  <section class="timeline" aria-labelledby="hCron">
+    <div class="tl-head">
+      <div><div class="eyebrow">Cronograma de gestión</div><h2 id="hCron">Del 2 de diciembre a Reyes</h2></div>
+      <div class="nav"><button class="btn" id="prevD" aria-label="Días anteriores">←</button><button class="btn" id="todayD">Hoy</button><button class="btn" id="nextD" aria-label="Días siguientes">→</button></div>
+    </div>
+    <div class="days" id="days"></div>
+    <p class="note">Toca una tarea del cronograma para marcarla. Los días en rojo son fechas clave de venta.</p>
+  </section>
+
+  <section class="grid2">
+    <div class="receipt" aria-labelledby="hEcon">
+      <div class="eyebrow">Números del producto</div>
+      <h2 id="hEcon" style="margin-bottom:10px">Cada venta en Bogotá</h2>
+      <div class="ticket">
+        <div class="row"><span>Precio de venta</span><span>$139.900</span></div>
+        <div class="row"><span>Costo DROPI (aprox.)</span><span>−$62.000</span></div>
+        <div class="row"><span>Flete Veloces</span><span>−$16.147</span></div>
+        <div class="row"><span>Publicidad estimada</span><span>−$25.000</span></div>
+        <div class="row tot"><span>Ganancia aprox.</span><span>$36.750</span></div>
+      </div>
+      <p class="note">Si Meta te cobra más de ~$57.000 por venta, pierdes plata. Meta objetivo: costo por compra ≤ $25.000.</p>
+    </div>
+    <div class="receipt" aria-labelledby="hFlete">
+      <div class="eyebrow">Fletes cotizados · contra entrega</div>
+      <h2 id="hFlete" style="margin-bottom:10px">Por ciudad</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Ciudad</th><th>Transportadora</th><th style="text-align:right">Flete</th><th style="text-align:right">Ganancia</th></tr></thead>
+        <tbody>
+          <tr><td>Bogotá</td><td>Veloces</td><td class="n">16.147</td><td class="n">36.750</td></tr>
+          <tr><td>Medellín</td><td>Veloces</td><td class="n">19.347</td><td class="n">33.550</td></tr>
+          <tr><td>Cali</td><td>Veloces</td><td class="n">19.347</td><td class="n">33.550</td></tr>
+          <tr><td>Barranquilla</td><td>Envía</td><td class="n">20.906</td><td class="n">32.000</td></tr>
+          <tr><td>Bucaramanga</td><td>Envía</td><td class="n">20.906</td><td class="n">32.000</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hCheck" style="display:grid;gap:14px">
+    <div class="tl-head">
+      <div><div class="eyebrow">Checklist antes de vender</div><h2 id="hCheck">Paso a paso</h2></div>
+      <div class="filters" role="group" aria-label="Filtrar tareas">
+        <button class="chip" data-f="all" aria-pressed="true">Todas</button>
+        <button class="chip" data-f="pending" aria-pressed="false">Pendientes</button>
+        <button class="chip" data-f="late" aria-pressed="false">Atrasadas</button>
+        <button class="chip" data-f="done" aria-pressed="false">Hechas</button>
+      </div>
+    </div>
+    <div id="phases" style="display:grid;gap:22px"></div>
+  </section>
+
+  <section class="grid2">
+    <div class="receipt">
+      <div class="eyebrow">Reglas de la prueba en Meta</div>
+      <h2 style="margin-bottom:8px">Cuándo apagar y cuándo escalar</h2>
+      <ul class="rules">
+        <li><b>Día 1 a 3:</b> no toques nada. Meta necesita aprender.</li>
+        <li><b>Apaga</b> un conjunto que gastó $55.000 sin ninguna venta o mensaje serio.</li>
+        <li><b>Mantén</b> los que vendan con costo por compra menor a $35.000.</li>
+        <li><b>Escala</b> el ganador subiendo 20–30% el presupuesto cada 48 h, o duplicándolo.</li>
+        <li><b>CTR</b> menor a 1% = el gancho no engancha: cambia los primeros 3 segundos.</li>
+        <li>Nunca publiques ni gastes sin revisar tú primero.</li>
+      </ul>
+    </div>
+    <div class="receipt">
+      <div class="eyebrow">Pedir ayuda al agente</div>
+      <h2 style="margin-bottom:8px">Comandos en D:\Documentos\DROPSHIPPING</h2>
+      <ul class="rules">
+        <li><code class="mono">/video-producto cámara impresora 2328903</code> · guion, escenas y costo antes de generar</li>
+        <li><code class="mono">/campana-meta cámara, 75.000 diarios</code> · estructura y textos, sin publicar</li>
+        <li><code class="mono">/reporte-ventas</code> · pedidos, entregas, devoluciones y ganancia real</li>
+        <li><i>"arma el guion de WhatsApp de la cámara"</i> · agente whatsapp-ventas</li>
+        <li><i>"crea la ficha de Shopify de la cámara"</i> · agente shopify</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+const TODAY_REAL = new Date();
+const D = (m,d)=>new Date(2026,m-1,d);
+const fmt = d=>d.toLocaleDateString("es-CO",{weekday:"short",day:"numeric",month:"short"});
+const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+const dayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=new Date(TODAY_REAL.getFullYear(),TODAY_REAL.getMonth(),TODAY_REAL.getDate());
+
+const PHASES=[
+ {id:"f1",name:"1 · Producto y números"},
+ {id:"f2",name:"2 · Cuentas y base del negocio"},
+ {id:"f3",name:"3 · Canales de venta"},
+ {id:"f4",name:"4 · Contenido del anuncio"},
+ {id:"f5",name:"5 · Meta Ads"},
+ {id:"f6",name:"6 · Operación diaria"},
+ {id:"f7",name:"7 · Lanzamiento y escalado"}
+];
+// who: Tú / Agente / Tú + agente
+const TASKS=[
+ {id:"t01",ph:"f1",due:D(12,2),who:"Agente",t:"Elegir producto y precio",steps:["Producto: cámara impresora para niños, DROPI 2328903.","Precio de venta $139.900; combo 2 por $259.900.","Ficha completa en productos/camara-impresora-2328903.md."]},
+ {id:"t02",ph:"f1",due:D(12,2),who:"Tú + agente",t:"Cotizar fletes contra entrega",steps:["En el agente: \"cotiza el flete del producto 2328903 a Bogotá, Medellín, Cali, Barranquilla y Bucaramanga, contra entrega, precio 139.900\".","Resultado: Veloces $16.147–19.347; Envía $20.906. Tabla arriba."]},
+ {id:"t03",ph:"f1",due:D(12,3),who:"Tú",t:"Pedir 1 muestra en DROPI",steps:["En DROPI, crea un pedido del producto 2328903 a tu propia dirección (o pídele al agente: \"crea un pedido de muestra a mi dirección\").","Cuando llegue: prueba la impresión, la batería y el cargador.","Confirma el ancho del rollo de papel (normalmente 57 mm) para ofrecer repuestos.","Graba 3–5 clips con el celular: tomando foto, foto saliendo, niño coloreando."],tip:"Un video real del producto genera más confianza y baja devoluciones."},
+ {id:"t04",ph:"f1",due:D(12,4),who:"Tú",t:"Descargar fotos del producto",steps:["En la ficha de DROPI del producto, descarga las 3–5 mejores fotos (clic derecho → guardar).","Pásalas al agente o a esta conversación para los videos.","Elige el color/modelo que vas a mostrar en los anuncios."]},
+ {id:"t05",ph:"f2",due:D(12,3),who:"Tú",t:"Cuenta bancaria o Nequi en DROPI",steps:["DROPI → Mi cuenta → Datos bancarios.","Registra una cuenta a tu nombre (banco, Nequi o Daviplata) y tu documento.","Revisa cada cuántos días paga DROPI el recaudo contra entrega."]},
+ {id:"t06",ph:"f2",due:D(12,4),who:"Tú",t:"Separar el presupuesto inicial",steps:["Prueba de anuncios: 3 conjuntos × $25.000 × 3 días ≈ $225.000.","Muestra: ≈ $62.000 + flete.","Colchón: DROPI paga cuando se entrega; la publicidad se paga antes.","Tarjeta débito/crédito habilitada para compras internacionales (Meta)."]},
+ {id:"t07",ph:"f2",due:D(12,10),who:"Tú",t:"RUT ante la DIAN (recomendado)",steps:["Es gratis en dian.gov.co → Inscripción RUT.","Consulta con un contador si te conviene persona natural.","No bloquea el lanzamiento; hazlo en paralelo."]},
+ {id:"t08",ph:"f3",due:D(12,3),who:"Tú",t:"WhatsApp Business con número del negocio",steps:["Descarga WhatsApp Business y regístralo con un número dedicado (no el personal).","Perfil: nombre del negocio, foto/logo, horario, descripción.","Herramientas → Mensaje de bienvenida y Respuestas rápidas (copia los textos del archivo del producto).","Crea el catálogo con la cámara, precio y fotos.","Activa etiquetas: Nuevo, Confirmado, Despachado, Entregado, Devuelto."]},
+ {id:"t09",ph:"f3",due:D(12,5),who:"Tú + agente",t:"Tienda Shopify (o arrancar solo con WhatsApp)",steps:["Opción rápida para Navidad: anuncios a WhatsApp y pedidos manuales en DROPI. La tienda se monta después.","Si haces tienda: crea Shopify, conecta dominio (.co), instala la app/integración de DROPI y un formulario contra entrega.","Pide al agente: \"crea la ficha de Shopify de la cámara\" (título, beneficios, preguntas frecuentes, CSV).","Páginas obligatorias: envíos, cambios y garantía, términos, privacidad.","Botón flotante de WhatsApp."],tip:"Para ganarle al calendario, empieza con WhatsApp y no te frenes por la tienda."},
+ {id:"t10",ph:"f3",due:D(12,4),who:"Tú",t:"Página de Facebook e Instagram del negocio",steps:["Crea la página de Facebook con nombre, logo y portada.","Conecta una cuenta de Instagram profesional.","Publica 3–6 posts (fotos del producto, video, oferta) para que no se vea vacía."]},
+ {id:"t11",ph:"f4",due:D(12,5),who:"Agente",t:"Video anuncio principal (Higgsfield)",steps:["En el agente: /video-producto cámara impresora 2328903.","Aprueba guion y costo (~41 créditos; saldo 170).","Escenas: foto que sale impresa → niño fotografiando → colorear → pegar en la pared → regalo junto al árbol → precio y WhatsApp.","Revisa que la cámara se vea idéntica a la real."]},
+ {id:"t12",ph:"f4",due:D(12,6),who:"Agente",t:"2 variantes de gancho",steps:["Gancho B: \"Mi hijo dejó la tablet por esto\".","Gancho C: \"Para niña 🦄 o para niño 🦖\".","Costo ≈ 16,5 créditos más."]},
+ {id:"t13",ph:"f4",due:D(12,6),who:"Agente",t:"Textos del anuncio (3 versiones)",steps:["En el agente: /campana-meta cámara impresora, 75.000 diarios.","Revisa: gancho, beneficios con ✅, contra entrega, fecha límite 18 de diciembre, llamado a WhatsApp.","Nada de promesas que no puedas cumplir."]},
+ {id:"t14",ph:"f4",due:D(12,6),who:"Tú",t:"Poner tu WhatsApp y precio final en los videos",steps:["Pasa al agente tu número de WhatsApp Business.","Confirma $139.900 o cambia el precio antes de exportar."]},
+ {id:"t15",ph:"f5",due:D(12,4),who:"Tú",t:"Meta Business y cuenta publicitaria",steps:["Entra a business.facebook.com y crea el portafolio comercial.","Agrega la página y el Instagram.","Crea la cuenta publicitaria: país Colombia, moneda COP, zona horaria Bogotá.","Agrega el método de pago (tarjeta).","Crea una segunda cuenta publicitaria de respaldo por si bloquean la primera."]},
+ {id:"t16",ph:"f5",due:D(12,5),who:"Tú",t:"Píxel de Meta (si usas tienda)",steps:["Administrador de eventos → Conectar datos → Web → Píxel.","En Shopify: canal Facebook & Instagram → conecta el píxel (activa la API de conversiones).","Verifica el dominio en el Business.","Solo WhatsApp: usa el objetivo Mensajes; no necesitas píxel todavía."]},
+ {id:"t17",ph:"f5",due:D(12,6),who:"Tú + agente",t:"Montar la campaña (sin publicar)",steps:["Objetivo: Ventas (tienda) o Interacción → Mensajes a WhatsApp.","3 conjuntos de anuncios, uno por video, $25.000 diarios cada uno.","Público: Colombia, 25–55 años, amplio (sin intereses) y ubicaciones Advantage+.","Pega los textos del agente y marca el contenido como generado con IA.","Déjala en borrador y revísala conmigo antes de publicar."]},
+ {id:"t18",ph:"f6",due:D(12,6),who:"Tú",t:"Proceso de confirmación de pedidos",steps:["Cada pedido nuevo: escribe o llama al cliente el mismo día.","Confirma nombre, dirección, barrio, referencias y que tenga $139.900 al recibir.","Solo despacha en DROPI los confirmados.","Avisa el día de despacho con la guía."],tip:"Confirmar es lo que más baja las devoluciones en contra entrega."},
+ {id:"t19",ph:"f6",due:D(12,6),who:"Tú",t:"Hoja de control de pedidos",steps:["Columnas: fecha, cliente, ciudad, estado (nuevo/confirmado/despachado/entregado/devuelto), flete, ganancia.","Cada noche: /reporte-ventas en el agente."]},
+ {id:"t20",ph:"f7",due:D(12,7),who:"Tú",t:"Publicar la campaña de prueba",steps:["Revisa todo una última vez y publica los 3 conjuntos.","No toques nada durante 3 días.","Responde WhatsApp rápido (menos de 10 min si puedes)."]},
+ {id:"t21",ph:"f7",due:D(12,10),who:"Tú + agente",t:"Análisis día 3: apagar o escalar",steps:["Pasa al agente gasto, mensajes y ventas por conjunto.","Apaga los que no vendan; deja el ganador.","Sube el ganador 20–30%."]},
+ {id:"t22",ph:"f7",due:D(12,14),who:"Agente",t:"Refrescar creativos",steps:["Nuevo gancho o video real de la muestra.","Mantener el ganador corriendo."]},
+ {id:"t23",ph:"f7",due:D(12,18),who:"Tú",t:"Corte de Navidad: avisar fecha límite",steps:["Último día de despacho para llegar antes del 24.","Cambia textos: \"pide hoy y llega antes de Navidad\".","Desde el 19: mensaje de cumpleaños, prima y Reyes."]},
+ {id:"t24",ph:"f7",due:D(12,28),who:"Tú + agente",t:"Plan Reyes y enero",steps:["Bajar presupuesto navideño, mantener ángulo cumpleaños/Reyes (6 de enero).","Revisar devoluciones y ganancia real del mes.","Elegir el siguiente producto con /producto-ganador."]}
+];
+
+const MILESTONES={
+ "2026-12-07":"Lanzamiento + velitas",
+ "2026-12-18":"Corte despachos Navidad",
+ "2026-12-20":"Plazo prima",
+ "2026-12-24":"Nochebuena",
+ "2026-12-25":"Navidad",
+ "2027-01-06":"Reyes"
+};
+const DAY_NOTES={
+ "2026-12-08":"Prueba día 2 · no tocar",
+ "2026-12-09":"Prueba día 3 · no tocar",
+ "2026-12-11":"Escalar ganador",
+ "2026-12-12":"Escalar +20–30%",
+ "2026-12-15":"Revisar devoluciones",
+ "2026-12-16":"Novenas: regalos",
+ "2026-12-19":"Ángulo prima / cumpleaños",
+ "2026-12-22":"Bajar pauta navideña",
+ "2026-12-26":"Ángulo Reyes",
+ "2027-01-02":"Reporte del mes"
+};
+
+let done={};             // id -> "YYYY-MM-DD"
+let filter="all";
+let dbRef=null, writing=false, pending=false, canWrite=true;
+
+function status(t){
+  if(done[t.id]) return "done";
+  if(t.due<today) return "late";
+  const diff=(t.due-today)/86400000;
+  if(diff<=1) return "soon";
+  return "todo";
+}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+function renderKPIs(){
+  const n=TASKS.length, d=TASKS.filter(t=>done[t.id]).length;
+  const p=Math.round(d/n*100);
+  document.getElementById("kProg").textContent=p+"%";
+  document.getElementById("kBar").style.width=p+"%";
+  document.getElementById("kProgTxt").textContent=d+" de "+n+" tareas hechas";
+  const days=(dt)=>Math.round((dt-today)/86400000);
+  const dl=days(D(12,7)), dc=days(D(12,18));
+  document.getElementById("kLaunch").textContent=dl>0?dl+" días":dl===0?"Hoy":"En curso";
+  document.getElementById("kCut").textContent=dc>0?dc+" días":dc===0?"Hoy":"Pasó";
+  const late=TASKS.filter(t=>status(t)==="late");
+  document.getElementById("kLate").textContent=late.length;
+  const next=TASKS.filter(t=>!done[t.id]).sort((a,b)=>a.due-b.due)[0];
+  document.getElementById("kNext").textContent=next?"Próxima: "+next.t:"Todo listo";
+}
+
+function renderDays(){
+  const box=document.getElementById("days"); box.textContent="";
+  const start=D(12,2), end=new Date(2027,0,6);
+  for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)){
+    const k=dayKey(d), cur=new Date(d);
+    const card=el("div","day"); card.dataset.key=k;
+    if(sameDay(cur,today)) card.classList.add("today");
+    else if(cur<today) card.classList.add("past");
+    if(MILESTONES[k]) card.classList.add("milestone");
+    const h=el("h3"); h.append(el("span",null,cur.toLocaleDateString("es-CO",{weekday:"short"}).replace(".","")+" "+cur.getDate()), el("span","mono",cur.toLocaleDateString("es-CO",{month:"short"}).replace(".","")));
+    card.append(h);
+    if(sameDay(cur,today)) card.append(el("span","tag","HOY"));
+    if(MILESTONES[k]) card.append(el("span","ms",MILESTONES[k]));
+    if(DAY_NOTES[k]) card.append(el("span","tag",DAY_NOTES[k]));
+    TASKS.filter(t=>sameDay(t.due,cur)).forEach(t=>{
+      const b=el("button","mini"+(done[t.id]?" done":""));
+      b.type="button"; b.setAttribute("aria-pressed",done[t.id]?"true":"false");
+      const bx=el("span","box",done[t.id]?"✓":""); b.append(bx, el("span",null,t.t));
+      b.addEventListener("click",()=>toggle(t.id));
+      card.append(b);
+    });
+    box.append(card);
+  }
+}
+function scrollToToday(smooth){
+  const box=document.getElementById("days");
+  let target=box.querySelector(".day.today")||box.firstElementChild;
+  if(target) box.scrollTo({left:target.offsetLeft-box.offsetLeft-8,behavior:smooth?"smooth":"auto"});
+}
+
+function renderTasks(){
+  const wrap=document.getElementById("phases");
+  const openIds=new Set([...wrap.querySelectorAll("details[open]")].map(x=>x.dataset.id));
+  wrap.textContent="";
+  PHASES.forEach(ph=>{
+    const all=TASKS.filter(t=>t.ph===ph.id);
+    const list=all.filter(t=>{const s=status(t);return filter==="all"||(filter==="pending"&&s!=="done")||(filter==="late"&&s==="late")||(filter==="done"&&s==="done")});
+    if(!list.length) return;
+    const sec=el("div","phase");
+    const hd=el("div","phase-h"); hd.append(el("h3",null,ph.name), el("span","mono",all.filter(t=>done[t.id]).length+"/"+all.length+" hechas"));
+    sec.append(hd);
+    list.forEach(t=>{
+      const s=status(t);
+      const det=el("details","task "+s); det.dataset.id=t.id; if(openIds.has(t.id)) det.open=true;
+      const sum=el("summary");
+      const cb=document.createElement("input"); cb.type="checkbox"; cb.id="cb-"+t.id; cb.checked=!!done[t.id];
+      cb.setAttribute("aria-label","Marcar como hecha: "+t.t);
+      cb.addEventListener("click",e=>{e.stopPropagation();});
+      cb.addEventListener("change",()=>toggle(t.id));
+      const mid=el("div"); mid.style.minWidth="0";
+      mid.append(el("div","t",t.t));
+      const meta=el("div","meta");
+      meta.append(el("span","pill",fmt(t.due)), el("span","pill who",t.who));
+      if(s==="late") meta.append(el("span","pill late","Atrasada"));
+      if(s==="soon") meta.append(el("span","pill soon","Vence ya"));
+      if(s==="done") meta.append(el("span","pill ok","Hecha "+fmt(new Date(done[t.id]+"T12:00:00"))));
+      mid.append(meta);
+      sum.append(cb, mid, el("span","chev","▶"));
+      det.append(sum);
+      const how=el("div","how");
+      how.append(el("div","eyebrow","Cómo hacerlo"));
+      const ol=el("ol"); t.steps.forEach(x=>ol.append(el("li",null,x))); how.append(ol);
+      if(t.tip) how.append(el("div","tip",t.tip));
+      det.append(how);
+      sec.append(det);
+    });
+    wrap.append(sec);
+  });
+  if(!wrap.children.length) wrap.append(el("p","note","No hay tareas con este filtro."));
+}
+
+function renderAll(){renderKPIs();renderDays();renderTasks()}
+
+function toggle(id){
+  if(!canWrite) return;
+  if(done[id]) delete done[id]; else done[id]=dayKey(today);
+  renderAll(); save();
+}
+
+function setSync(state,txt){
+  const dot=document.getElementById("syncDot");
+  dot.className="dot"+(state==="on"?" on":state==="local"?" local":"");
+  document.getElementById("syncTxt").textContent=txt;
+}
+function saveLocal(){try{localStorage.setItem("lanz-camara-done",JSON.stringify(done))}catch(e){}}
+function loadLocal(){try{const v=localStorage.getItem("lanz-camara-done");if(v) done=JSON.parse(v)||{}}catch(e){}}
+
+async function save(){
+  saveLocal();
+  if(!dbRef) return;
+  if(writing){pending=true;return}
+  writing=true;
+  try{ await dbRef.set({done:Object.assign({},done),updated:new Date().toISOString()}); setSync("on","Guardado en la nube"); }
+  catch(e){
+    if(e&&e.code==="invalid_argument"){canWrite=false;setSync("local","Solo lectura")}
+    else setSync("local","No se pudo guardar; queda en este equipo");
+  }
+  writing=false;
+  if(pending){pending=false;save()}
+}
+
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+  filter=c.dataset.f;
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c?"true":"false"));
+  renderTasks();
+}));
+document.getElementById("todayD").addEventListener("click",()=>scrollToToday(true));
+document.getElementById("prevD").addEventListener("click",()=>document.getElementById("days").scrollBy({left:-360,behavior:"smooth"}));
+document.getElementById("nextD").addEventListener("click",()=>document.getElementById("days").scrollBy({left:360,behavior:"smooth"}));
+document.getElementById("days").addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight")document.getElementById("days").scrollBy({left:180,behavior:"smooth"});
+  if(e.key==="ArrowLeft")document.getElementById("days").scrollBy({left:-180,behavior:"smooth"});
+});
+document.getElementById("days").tabIndex=0;
+
+loadLocal(); renderAll(); requestAnimationFrame(()=>scrollToToday(false));
+setSync("","Guardando solo en este equipo");
+
+(async()=>{
+  if(!window.claude||!window.claude.use){setSync("local","Guardando solo en este equipo");return}
+  let db=null;
+  try{ db=await window.claude.use("db"); }catch(e){}
+  if(!db){setSync("local","Guardando solo en este equipo");return}
+  try{
+    const user=await window.claude.use("user");
+    if(user&&user.can){const c=await user.can("data.write"); if(c===false){canWrite=false;}}
+  }catch(e){}
+  try{ dbRef=db.doc("lanzamiento/estado"); }catch(e){return}
+  const timer=setTimeout(()=>setSync("local","La nube no responde; los cambios quedan en este equipo"),10000);
+  dbRef.onSnapshot(snap=>{
+    if(!snap.metadata.fromCache) clearTimeout(timer);
+    if(snap.exists){
+      const d=snap.data(); if(d&&d.done&&typeof d.done==="object"){done=Object.assign({},d.done); saveLocal(); renderAll();}
+    }
+    setSync("on",canWrite?"Sincronizado":"Solo lectura");
+  },err=>{clearTimeout(timer);setSync("local","Sin conexión a la nube; guardando en este equipo")});
+})();
+})();
+</script>
