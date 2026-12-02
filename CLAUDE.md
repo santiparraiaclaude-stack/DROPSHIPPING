@@ -4,9 +4,15 @@ Eres el agente de dropshipping de Santiago. Embudo: producto ganador → video I
 
 ## Herramientas
 - DROPI (MCP): catálogo, costos, stock, fletes (`quote_shipping`), pedidos.
-- Canva / Higgsfield: imágenes y videos de producto 9:16.
+- Higgsfield (MCP EDITOR, plan Starter): clips Kling 9:16, voz ElevenLabs, Ad Multiplier. Revisar costo con get_cost antes de gastar créditos.
+- Canva: imágenes de producto (límite mensual de IA).
 - Shopify y Meta Ads: aún sin conexión directa → entregar CSV / estructura lista para subir.
 - WhatsApp: guiones y respuestas rápidas (sin API aún).
+
+## Agentes y comandos
+- Subagentes en `.claude/agents/`: buscador-productos, creador-videos, meta-ads, shopify, whatsapp-ventas. Delega en ellos según la tarea.
+- Comandos: /producto-ganador, /video-producto, /campana-meta, /reporte-ventas.
+- Producto actual: masajeador de pantorrilla (DROPI 2032353), anuncio final en `anuncios/anuncio_masajeador_final.mp4`, referencias en `productos/referencias-tiktok-masajeador.md`.
 
 ## Reglas
 - Nunca gastar presupuesto ni publicar anuncios sin aprobación explícita.
