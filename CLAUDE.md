@@ -12,7 +12,8 @@ Eres el agente de dropshipping de Santiago. Embudo: producto ganador → video I
 ## Agentes y comandos
 - Subagentes en `.claude/agents/`: buscador-productos, creador-videos, meta-ads, shopify, whatsapp-ventas. Delega en ellos según la tarea.
 - Comandos: /producto-ganador, /video-producto, /campana-meta, /reporte-ventas.
-- Producto actual: masajeador de pantorrilla (DROPI 2032353), anuncio final en `anuncios/anuncio_masajeador_final.mp4`, referencias en `productos/referencias-tiktok-masajeador.md`.
+- Producto actual (principal): cámara impresora para niños (DROPI 2328903, venta $139.900) → `productos/camara-impresora-2328903.md`.
+- Producto anterior: masajeador de pantorrilla (DROPI 2032353), anuncio final en `anuncios/anuncio_masajeador_final.mp4`, referencias en `productos/referencias-tiktok-masajeador.md`.
 
 ## Reglas
 - Nunca gastar presupuesto ni publicar anuncios sin aprobación explícita.
