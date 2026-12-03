@@ -15,6 +15,9 @@ Eres el agente de dropshipping de Santiago. Embudo: producto ganador → conteni
 - Producto actual (principal): cámara impresora para niños (DROPI 2328903, venta orgánica $99.900; panel en `dashboard/lanzamiento-camara.html`) → `productos/camara-impresora-2328903.md`.
 - Producto anterior: masajeador de pantorrilla (DROPI 2032353), anuncio final en `anuncios/anuncio_masajeador_final.mp4`, referencias en `productos/referencias-tiktok-masajeador.md`.
 
+## Ruta de trabajo
+- Proceso general (fases, rutina diaria, cronograma semanal, presupuesto): `ruta-de-trabajo.md`.
+
 ## Estrategia vigente (2-dic-2026)
 - SIN publicidad paga: ventas con contenido orgánico (TikTok, Reels, Marketplace, grupos, WhatsApp) → `productos/estrategia-organica.md`. Agente: contenido-organico.
 - Se considera pagar Meta Ads solo si el producto vende orgánicamente (≥10 pedidos confirmados en 14 días).
