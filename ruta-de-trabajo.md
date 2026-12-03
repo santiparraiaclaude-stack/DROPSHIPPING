@@ -13,13 +13,18 @@ Tipo de cambio de referencia para presupuestos: ~4.000 COP por USD (ajústalo al
 | Meta Business Suite: bandeja unificada, respuestas automáticas, programador de Reels | Tú | Gratis |
 | Grupos de compra/venta y de mamás/papás en 4–5 ciudades (10–15 grupos) | Tú | Gratis |
 | Agente en `D:\Documentos\DROPSHIPPING` + conectores DROPI y Higgsfield | Tú | Plan de Claude |
-| Herramientas: DropKiller (búsqueda), Higgsfield (video IA), Canva (imágenes) | Tú | Ver presupuesto |
+| Herramientas: Higgsfield (video IA), Canva (imágenes) | Tú | Ver presupuesto |
 | Hoja de control (pedidos y métricas) | Tú + agente | Gratis |
 | RUT DIAN (recomendado) | Tú | Gratis |
 
 ---
 ## Fase 1 · Encontrar y validar producto (cada vez que se busca producto: 2–3 días)
-1. **Buscar** en DropKiller: Colombia, ventas al alza últimos 7–14 días, proveedor en Dropi, precio proveedor ≤ $45.000. Anota 10 candidatos. *(Tú)*
+1. **Buscar ideas con fuentes gratuitas** y anotar 10 candidatos: *(Tú + agente)*
+   - Agente: `/producto-ganador` (catálogo DROPI con margen y stock; DROPI no muestra ventas).
+   - TikTok: buscar "TikTok me hizo comprarlo", "regalo para…", "gadget"; ver qué productos tienen videos con muchas vistas recientes. TikTok Creative Center (gratis): productos y anuncios en tendencia.
+   - Biblioteca de Anuncios de Meta (país CO, activos): anuncios con más de 30 días y varias versiones = producto que vende.
+   - Mercado Libre Colombia: "Más vendidos" por categoría.
+   - Señal de demanda en DROPI: pedirle al agente que compare el stock de un producto dos veces en 7 días (si baja, se está vendiendo).
 2. **Cruzar en DROPI**: costo real, stock ≥ 50, fotos, flete a 5 ciudades. `/producto-ganador` o "evalúa estos 10 productos". *(Agente)*
 3. **Competencia**: buscar en Facebook Marketplace y Mercado Libre; captura de precios. Descartar si nuestro precio > 1,5× el más bajo. *(Tú + agente)*
 4. **Filtro de producto**:
@@ -89,7 +94,7 @@ Indicadores sanos: confirmación ≥ 80% · entrega efectiva ≥ 75% · devoluci
 |---|---|
 | Lunes | Producción por lotes: clips + 14 videos + textos de la semana |
 | Martes–sábado | Publicación diaria + ventas + confirmaciones |
-| Miércoles | Investigación: 10 candidatos nuevos en DropKiller (producto de respaldo) |
+| Miércoles | Investigación: 10 candidatos nuevos (TikTok, Biblioteca de Anuncios, Mercado Libre, DROPI) |
 | Viernes | Revisión semanal de métricas con el agente |
 | Domingo | Publicación ligera (programada), planear la semana, cuentas |
 
@@ -104,7 +109,6 @@ Preparar contenido 3–4 semanas antes de cada fecha.
 |---|---|---|---|---|
 | DROPI | Dropshipper | 0 | 0 (costos por pedido) | Siempre |
 | WhatsApp Business, Meta Business Suite, TikTok, Marketplace | — | 0 | 0 | Siempre |
-| DropKiller | Basic (mensual) | ~19 | ~$76.000 | Desde el inicio |
 | Higgsfield | Starter | 19 | ~$76.000 | Desde el inicio |
 | Higgsfield | Plus (en vez de Starter) | 59 | ~$236.000 | Si el contenido IA no alcanza |
 | Canva | Gratis / Pro opcional | 0–15 | 0–$60.000 | Opcional |
@@ -115,9 +119,9 @@ Preparar contenido 3–4 semanas antes de cada fecha.
 ### Escenarios (sin contar Claude)
 | Escenario | Herramientas | Muestras | Pauta | Total aprox. |
 |---|---|---|---|---|
-| **Arranque orgánico** (1 producto) | ~$170.000 | ~$70.000 | $0 | **~$240.000/mes** |
-| **Orgánico intenso** (Higgsfield Plus, 2 productos) | ~$330.000 | ~$140.000 | $0 | **~$470.000/mes** |
-| **Escalado con pauta** | ~$450.000 | ~$140.000 | $450.000–1.500.000 | **~$1–2 millones/mes** |
+| **Arranque orgánico** (1 producto) | ~$95.000 | ~$70.000 | $0 | **~$165.000/mes** |
+| **Orgánico intenso** (Higgsfield Plus, 2 productos) | ~$255.000 | ~$140.000 | $0 | **~$395.000/mes** |
+| **Escalado con pauta** | ~$375.000 | ~$140.000 | $450.000–1.500.000 | **~$1–2 millones/mes** |
 
 Reserva recomendada: el equivalente a 2 semanas de gastos + 20% del flete para devoluciones.
 Pasar de escenario solo cuando la ganancia del anterior lo pague.
